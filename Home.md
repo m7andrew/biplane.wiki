@@ -23,4 +23,4 @@ The function `serve` starts an HTTP server. It takes the following arguments:
 
 The function `send` sends a *request* to another HTTP server and returns a *response* or `nil` if there was no response.
 
-Next: [Making a Response →](#making-a-response)
+Next: [Making a Response →](https://github.com/m7andrew/biplane/wiki/Making-a-Response)
