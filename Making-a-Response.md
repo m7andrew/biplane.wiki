@@ -75,7 +75,7 @@ Form data is also passed in the body, but is a common task, so Biplane provides 
 
 ## Getting Query String Values
 
-The values in a [query string](https://en.wikipedia.org/wiki/Query_string) are available in the request struct. An easy way to access these values is to use Janet's [get-in](https://janet-lang.org/api/index.html#get-in):
+The values in a [query string](https://en.wikipedia.org/wiki/Query_string) are available in the request struct. An easy way to access these values is to use the Janet function [get-in](https://janet-lang.org/api/index.html#get-in). Just keep in mind that any query value may not be set, and you should set a default or handle a `nil` value.
 
 ```clojure
 (use biplane)
