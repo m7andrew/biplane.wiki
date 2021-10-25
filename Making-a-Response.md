@@ -43,3 +43,31 @@ Each of these functions returns a response struct. `status` is an optional numbe
 The response function `res/file` requires further explanation. Given the path to your file as a string, Biplane can automatically handle the following file types: `.txt`, `.css`, `.xml`, `.htm`, `.html`, `.js`, `.json`, `.jpg`, `.jpeg`, `.png`, `.gif`, and `.svg`.
 
 If your file type is not listed, then you will need to specify the content type via the optional argument `content-type`. Read more on content types [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types). If your needs are more complex, you will need to construct the response yourself.
+
+## JSON, HTML, and Forms.
+
+As stated earlier, Biplane does not touch the body of responses and requests. This is a deliberate choice to reduce dependencies and increase flexibility. To return HTML, you may wish to use a templating library, or a library like [encode-html](https://github.com/m7andrew/encode-html). For JSON, Janet provides [janet-lang/json](https://github.com/janet-lang/json). An example returning JSON might look something like this:
+
+```clojure
+(use biplane)
+(import json)
+
+(defn app [req]
+  (def data {:name "Luke" :age "23"})
+  (res/json (json/encode data)))
+
+(serve app)
+```
+
+Form data is also passed in the body, but is a common task, so Biplane provides an optional `form` module that behaves similarly to the JSON library with `decode` and `encode` functions. Here is an example of reading some form input with a "name" field:
+
+```clojure
+(use biplane)
+(import biplane/form)
+
+(defn app [req]
+  (def data (form/decode (get req :body)))
+  (print (get data "name")))
+
+(serve app)
+```
