@@ -16,6 +16,8 @@ The following two examples are functionally the same:
 (serve handle)
 ```
 
+## Response Shortcuts
+
 Requests and responses in Biplane are represented with Janet [structs](https://janet-lang.org/docs/data_structures/structs.html) as Biplane uses [read-write-http](https://github.com/m7andrew/read-write-http). You can refer to this library for more details on defining responses, but Biplane provides a few functions to help create common responses:
 
 ```clojure
