@@ -66,7 +66,7 @@ Form data is also passed in the body, but is a common task, so Biplane provides 
 (import biplane/form)
 
 (defn app [req]
-  (def data (form/decode (get req :body)))
+  (def data (form/decode (req :body)))
   (print (get data "name")))
 
 (serve app)
