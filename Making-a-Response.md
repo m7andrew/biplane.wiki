@@ -37,7 +37,7 @@ Requests and responses in Biplane are represented with Janet [structs](https://j
 (res/redirect location)
 ```
 
-Each of these functions returns a response struct. `status` is an optional number that represents the HTTP status code. It defaults to `200`. `body` is always a string, meaning that `res/html` and `res/json` do NOT encode the body of your response. Biplane handles headers, paths, and query strings but leaves the body of responses and requests for you to handle seperatly via other libraries or your own solution. More on encoding/decoding an HTTP body later.
+Each of these functions returns a response struct. `status` is an optional number that represents the HTTP status code. It defaults to `200`. `body` is always a string, meaning that `res/html` and `res/json` do **not** encode the body of your response. Biplane handles headers, paths, and query strings but leaves the body of responses and requests for you to handle seperatly via other libraries or your own solution. More on encoding/decoding an HTTP body later.
 
 ## File Response
 
