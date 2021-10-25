@@ -86,5 +86,6 @@ The values in a [query string](https://en.wikipedia.org/wiki/Query_string) are a
 
 (serve app)
 ```
+Try running this example and opening something like `http://localhost:8000/?name=Luke` in your browser. You should see "Luke" print in your terminal.
 
 Next: [Routing →](https://github.com/m7andrew/biplane/wiki/Routing)
