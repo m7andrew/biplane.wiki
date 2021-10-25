@@ -1,3 +1,4 @@
+
 The following two examples are functionally the same:
 
 ```clojure
@@ -44,7 +45,7 @@ The response function `res/file` requires further explanation. Given the path to
 
 If your file type is not listed, then you will need to specify the content type via the optional argument `content-type`. Read more on content types [here](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types). If your needs are more complex, you will need to construct the response yourself.
 
-## JSON, HTML, and Forms.
+## Handling JSON, HTML, and Forms.
 
 As stated earlier, Biplane does not touch the body of responses and requests. This is a deliberate choice to reduce dependencies and increase flexibility. To return HTML, you may wish to use a templating library, or a library like [encode-html](https://github.com/m7andrew/encode-html). For JSON, Janet provides [janet-lang/json](https://github.com/janet-lang/json). An example returning JSON might look something like this:
 
@@ -71,3 +72,19 @@ Form data is also passed in the body, but is a common task, so Biplane provides 
 
 (serve app)
 ```
+
+## Getting Query String Values
+
+The values in a [query string](https://en.wikipedia.org/wiki/Query_string) are available in the request struct. An easy way to access these values is to use Janet's [get-in](https://janet-lang.org/api/index.html#get-in):
+
+```clojure
+(use biplane)
+
+(defn app [req]
+  (def name (get-in req [:query "name"]))
+  (print name))
+
+(serve app)
+```
+
+Next: [Routing →](https://github.com/m7andrew/biplane/wiki/Routing)
