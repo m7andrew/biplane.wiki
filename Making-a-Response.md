@@ -60,7 +60,7 @@ As stated earlier, Biplane does not touch the body of responses and requests. Th
 (serve app)
 ```
 
-Form data is also passed in the body, but is a common task, so Biplane provides an optional `form` module that behaves similarly to the JSON library with `decode` and `encode` functions. Here is an example of reading some form input with a "name" field:
+Form data is also passed in the HTTP body, but handling form data is a common task, so Biplane provides an optional `form` module that behaves similarly to Janet's JSON library with `decode` and `encode` functions. Here is an example of reading some form input with a "name" field:
 
 ```clojure
 (use biplane)
