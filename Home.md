@@ -1,7 +1,9 @@
 
 > This documentation assumes you have basic knowledge of HTTP requests, responses, and headers. 
 
-Biplane is a stripped down HTTP/1.1 framework for [Janet](https://janet-lang.org). Biplane is great for small projects or when you want to mix and match libraries. Biplane aims to give you just enough to get off the ground, but leaves the rest to you. At a high level, Biplane has two functions: `serve` and `send`.
+Biplane is a stripped down HTTP/1.1 framework for [Janet](https://janet-lang.org). Biplane is great for small projects or when you want to mix and match libraries. Biplane aims to give you just enough to get off the ground, but leaves the rest to you. 
+
+At a high level, Biplane has two functions: `serve` and `send`.
 
 ## Serve
 
